@@ -15,9 +15,22 @@ document.addEventListener("DOMContentLoaded", () => {
   menuButton?.addEventListener("click", () => {
     navLinks.classList.toggle("open");
     menuButton.setAttribute("aria-expanded", navLinks.classList.contains("open"));
+    menuButton.setAttribute("aria-label", navLinks.classList.contains("open") ? "Close menu" : "Open menu");
   });
   navLinks?.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => navLinks.classList.remove("open"));
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuButton?.setAttribute("aria-expanded", "false");
+      menuButton?.setAttribute("aria-label", "Open menu");
+    });
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && navLinks?.classList.contains("open")) {
+      navLinks.classList.remove("open");
+      menuButton?.setAttribute("aria-expanded", "false");
+      menuButton?.setAttribute("aria-label", "Open menu");
+      menuButton?.focus();
+    }
   });
 
   // Subtle pointer parallax on the hero artwork.
